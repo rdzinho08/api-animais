@@ -1,11 +1,15 @@
 import pg from 'pg';
 
+const { Pool } = pg;
+
 const pool = new Pool({
-  user: 'your_user',
-  host: 'localhost',
-  database: 'database',
-  password: 'password',
-  port: 'port',
+  user: process.env.PGUSER || 'postgres',
+  host: process.env.PGHOST || 'localhost',
+  database: process.env.PGDATABASE || 'zoo',
+  password: process.env.PGPASSWORD || 'postgres',
+  port: process.env.PGPORT ? Number(process.env.PGPORT) : 5432,
 });
 
-export const query = (text, params) => pool.query(text, params);
+const query = (text, params) => pool.query(text, params);
+
+export default query;
